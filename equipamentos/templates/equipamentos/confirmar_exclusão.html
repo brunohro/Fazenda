@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+
+{% block title %}Confirmar Exclusão{% endblock %}
+
+{% block content %}
+    <h1>Confirmar Exclusão</h1>
+    <p>Tem certeza de que deseja excluir o equipamento "{{ object }}"?</p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">Sim, excluir</button>
+        <a href="{% url 'listar_equipamentos' %}">Cancelar</a>
+    </form>
+{% endblock %}

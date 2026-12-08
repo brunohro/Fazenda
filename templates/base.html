@@ -1,0 +1,253 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Fazenda</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7f2;
+            margin: 0;
+            color: #333;
+        }
+
+        /* HEADER */
+
+        header {
+            width: 100%;
+            background-color: white;
+            border-bottom: 1px solid #e5e7eb;
+            padding: 18px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #287443;
+            text-decoration: none;
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: #1f2937;
+        }
+
+        .usuario {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .nome-usuario {
+            color: #374151;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* BOTOES */
+
+        .botao {
+            padding: 10px 17px;
+            border-radius: 7px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .botao-entrar {
+            color: #287443;
+            border: 1px solid #287443;
+            background-color: white;
+        }
+
+        .botao-entrar:hover {
+            background-color: #edf7ef;
+        }
+
+        .botao-cadastro {
+            color: white;
+            background-color: #287443;
+        }
+
+        .botao-cadastro:hover {
+            background-color: #1e5c34;
+        }
+
+        .botao-sair {
+            border: none;
+            cursor: pointer;
+            color: white;
+            background-color: #dc4545;
+        }
+
+        .botao-sair:hover {
+            background-color: #b92f2f;
+        }
+
+        /* CONTEUDO */
+
+        .conteudo {
+            padding: 30px 5%;
+            min-height: 80vh;
+        }
+
+        /* TABELAS */
+
+        .Tabela-fazenda {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+        }
+
+        .Tabela-fazenda th,
+        .Tabela-fazenda td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        .Tabela-fazenda th {
+            background-color: #e8f1e8;
+            color: #285b37;
+        }
+
+        .Tabela-fazenda tr:hover {
+            background-color: #f5faf5;
+        }
+
+        /* CARDS */
+
+        .card {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #e5e7eb;
+            margin-bottom: 15px;
+        }
+
+        /* LINKS */
+
+        .item {
+            display: block;
+            background-color: white;
+            padding: 12px;
+            margin-bottom: 8px;
+            border-radius: 5px;
+            text-decoration: none;
+            color: #287443;
+            border: 1px solid #e5e7eb;
+        }
+
+        .item:hover {
+            background-color: #edf7ef;
+        }
+
+        /* RODAPE */
+
+        footer {
+            background-color: #1f3828;
+            color: white;
+            text-align: center;
+            padding: 18px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+
+            header {
+                padding: 15px 4%;
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .logo {
+                font-size: 21px;
+            }
+
+            .usuario {
+                gap: 8px;
+                flex-wrap: wrap;
+            }
+
+            .botao {
+                padding: 8px 11px;
+                font-size: 12px;
+            }
+
+            .conteudo {
+                padding: 20px 4%;
+            }
+        }
+    </style>
+
+    {% block styles %}
+    {% endblock %}
+
+</head>
+
+<body>
+
+    <header>
+
+        <a href="{% url 'inicio' %}" class="logo">
+            🌱 <span>Minha Fazenda</span>
+        </a>
+
+        <div class="usuario">
+
+            {% if user.is_authenticated %}
+
+                <span class="nome-usuario">
+                    Olá, {{ user.username }}!
+                </span>
+
+                <form method="POST" action="{% url 'logout' %}">
+                    {% csrf_token %}
+
+                    <button type="submit" class="botao botao-sair">
+                        Sair
+                    </button>
+                </form>
+
+            {% else %}
+
+                <a href="{% url 'login' %}" class="botao botao-entrar">
+                    Entrar
+                </a>
+
+                <a href="{% url 'cadastro' %}" class="botao botao-cadastro">
+                    Cadastre-se
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </header>
+
+    <main class="conteudo">
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+    <footer>
+        Sistema de Gerenciamento Rural © 2026
+    </footer>
+
+</body>
+</html>

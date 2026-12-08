@@ -3,34 +3,160 @@
 {% block title %}Listar Animais{% endblock %}
 
 {% block content %}
-    <h1>Lista de Animais</h1>
 
-    <a href="{% url 'cadastro_animal' %}" class="botao botao-adicionar">Adicionar Animal</a>
+<style>
+    .cabecalho-pagina {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
 
-    <table>
+    .cabecalho-pagina h1 {
+        color: #287443;
+        margin: 0;
+    }
+
+    .cabecalho-pagina p {
+        color: #777;
+        margin-top: 5px;
+        font-size: 14px;
+    }
+
+    .botao-adicionar {
+        background-color: #287443;
+        color: white;
+        padding: 11px 18px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    .botao-adicionar:hover {
+        background-color: #1e5c34;
+    }
+
+    .container-tabela {
+        background-color: white;
+        border-radius: 8px;
+        border: 1px solid #e5e7eb;
+        overflow-x: auto;
+    }
+
+    .Tabela-fazenda {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .Tabela-fazenda th {
+        background-color: #e8f1e8;
+        color: #285b37;
+        padding: 15px;
+        text-align: left;
+        font-size: 14px;
+    }
+
+    .Tabela-fazenda td {
+        padding: 14px 15px;
+        border-top: 1px solid #eee;
+        font-size: 14px;
+    }
+
+    .Tabela-fazenda tr:hover {
+        background-color: #f7faf7;
+    }
+
+    .botao-editar {
+        display: inline-block;
+        background-color: #e8f1e8;
+        color: #287443;
+        padding: 7px 13px;
+        border-radius: 5px;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: bold;
+    }
+
+    .botao-editar:hover {
+        background-color: #d5e8d8;
+    }
+
+    .mensagem-vazia {
+        text-align: center;
+        padding: 30px;
+        color: #777;
+    }
+
+    @media (max-width: 600px) {
+        .cabecalho-pagina {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+    }
+</style>
+
+<div class="cabecalho-pagina">
+
+    <div>
+        <h1>🐄 Lista de Animais</h1>
+        <p>Consulte e gerencie os animais cadastrados na fazenda.</p>
+    </div>
+
+    <a href="{% url 'cadastro_animal' %}" class="botao-adicionar">
+        + Adicionar Animal
+    </a>
+
+</div>
+
+<div class="container-tabela">
+
+    <table class="Tabela-fazenda">
+
         <thead>
             <tr>
                 <th>Nome</th>
                 <th>Espécie</th>
                 <th>Idade</th>
+                <th>Ações</th>
             </tr>
         </thead>
+
         <tbody>
+
             {% for animal in animais %}
+
                 <tr>
                     <td>{{ animal.nome }}</td>
                     <td>{{ animal.especie }}</td>
                     <td>{{ animal.idade }}</td>
+
+                    <td>
+                        <a href="{% url 'editar_animal' id=animal.id%}" class="botao-editar">
+                            Editar
+                        </a>
+                        <a href="{% url 'remover_animal' id=animal.id%}" class="botao-remover">
+                            Remover
+                        </a>
+                    </td>
                 </tr>
-                <tr>
-                    <td><a href="#" class="botao botao-editar">Editar</a></td>
-                </tr>
+
             {% empty %}
+
                 <tr>
-                    <td colspan="3">Nenhum animal encontrado.</td>
+                    <td colspan="4" class="mensagem-vazia">
+                        Nenhum animal cadastrado.
+                    </td>
                 </tr>
+
             {% endfor %}
+
         </tbody>
+
     </table>
+
+</div>
 
 {% endblock %}

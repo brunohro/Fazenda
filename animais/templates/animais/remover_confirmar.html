@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %}Confirmar Remoção{% endblock %}
+
+{% block content %}
+    <h1>Confirmar Remoção</h1>
+    <p>Tem certeza de que deseja remover o animal "{{ animal.nome }}"?</p>
+
+    <form method="POST">
+        {% csrf_token %}
+        <button type="submit" class="botao botao-remover">Remover</button>
+        <a href="{% url 'listar_animais' %}" class="botao botao-cancelar">Cancelar</a>
+    </form>
+{% endblock %}
+
+{% block styles %}
+    <style>
+        .botao-remover {
+            background-color: #e74c3c;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .botao-remover:hover {
+            background-color: #c0392b;
+        }
+
+        .botao-cancelar {
+            background-color: #95a5a6;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 4px;
+            text-decoration: none;
+            margin-left: 10px;
+        }
+
+        .botao-cancelar:hover {
+            background-color: #7f8c8d;
+        }
+    </style>
+{% endblock %}

@@ -214,7 +214,7 @@
                     Olá, {{ user.username }}!
                 </span>
 
-                <form method="POST" action="#">
+                <form method="POST" action="{% url 'logout' %}">
                     {% csrf_token %}
 
                     <button type="submit" class="botao botao-sair">
@@ -224,11 +224,11 @@
 
             {% else %}
 
-                <a href="#" class="botao botao-entrar">
+                <a href="{% url 'login' %}" class="botao botao-entrar">
                     Entrar
                 </a>
 
-                <a href="#" class="botao botao-cadastro">
+                <a href="{% url 'cadastro' %}" class="botao botao-cadastro">
                     Cadastre-se
                 </a>
 

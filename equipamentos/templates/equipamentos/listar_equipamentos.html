@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block title %}Listar Equipamentos{% endblock %}
+
+{% block content %}
+    <h1>Listar Equipamentos</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Tipo</th>
+                <th>Local</th>
+                <th>Data de Compra</th>
+                <th>Valor</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for equipamento in object_list %}
+            <tr>
+                <td>{{ equipamento.id }}</td>
+                <td>{{ equipamento.Tipo }}</td>
+                <td>{{ equipamento.Local }}</td>
+                <td>{{ equipamento.data_compra }}</td>
+                <td>{{ equipamento.valor }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

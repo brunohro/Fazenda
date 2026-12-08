@@ -1,12 +1,12 @@
-
 {% load static %}
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Fazenda</title>
+    <title>{% block title %}Minha Fazenda{% endblock %}</title>
 
     <style>
         * {
@@ -30,6 +30,8 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
         }
 
         .logo {
@@ -43,6 +45,31 @@
         .logo span {
             color: #1f2937;
         }
+
+        /* NAVEGACAO */
+
+        .navegacao {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .link-nav {
+            text-decoration: none;
+            color: #374151;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 10px 13px;
+            border-radius: 6px;
+            transition: 0.2s;
+        }
+
+        .link-nav:hover {
+            background-color: #edf7ef;
+            color: #287443;
+        }
+
+        /* USUARIO */
 
         .usuario {
             display: flex;
@@ -165,12 +192,28 @@
             font-size: 13px;
         }
 
+        /* RESPONSIVIDADE */
+
+        @media (max-width: 900px) {
+
+            header {
+                justify-content: center;
+            }
+
+            .navegacao {
+                order: 3;
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+        }
+
         @media (max-width: 600px) {
 
             header {
                 padding: 15px 4%;
-                flex-wrap: wrap;
-                gap: 15px;
+                gap: 12px;
             }
 
             .logo {
@@ -182,6 +225,15 @@
                 flex-wrap: wrap;
             }
 
+            .navegacao {
+                gap: 5px;
+            }
+
+            .link-nav {
+                padding: 8px;
+                font-size: 12px;
+            }
+
             .botao {
                 padding: 8px 11px;
                 font-size: 12px;
@@ -190,7 +242,9 @@
             .conteudo {
                 padding: 20px 4%;
             }
+
         }
+
     </style>
 
     {% block styles %}
@@ -206,9 +260,25 @@
             🌱 <span>Minha Fazenda</span>
         </a>
 
-        <div class="usuario">
+        {% if user.is_authenticated %}
 
-            {% if user.is_authenticated %}
+            <nav class="navegacao">
+
+                <a href="{% url 'listar_animais' %}" class="link-nav">
+                    🐄 Animais
+                </a>
+
+                <a href="{% url 'listar_equipamentos' %}" class="link-nav">
+                    🚜 Equipamentos
+                </a>
+
+                <a href="#" class="link-nav">
+                    💰 Financeiro
+                </a>
+
+            </nav>
+
+            <div class="usuario">
 
                 <span class="nome-usuario">
                     Olá, {{ user.username }}!
@@ -222,7 +292,11 @@
                     </button>
                 </form>
 
-            {% else %}
+            </div>
+
+        {% else %}
+
+            <div class="usuario">
 
                 <a href="{% url 'login' %}" class="botao botao-entrar">
                     Entrar
@@ -232,9 +306,9 @@
                     Cadastre-se
                 </a>
 
-            {% endif %}
+            </div>
 
-        </div>
+        {% endif %}
 
     </header>
 
@@ -250,4 +324,5 @@
     </footer>
 
 </body>
+
 </html>

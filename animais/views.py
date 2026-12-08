@@ -5,6 +5,6 @@ from django.views.generic import ListView
 
 class AnimalListView(LoginRequiredMixin, ListView):
     model = Animal
-    template_name = 'listar_animais.html'
+    template_name = 'animais/listar_animais.html'
     context_object_name = 'animais'
     ordering = ['nome']  # Ordena os animais pelo nome
